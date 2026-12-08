@@ -295,11 +295,3 @@ footer {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-```[cite: 1]
-
-Simpan `style.css` dan cek langsung di browser lewat **Live Server**.
-
-<ElicitationsGroup message="Udah pas sama vibe yang lu mau, atau mau poles lagi?">
-  <Elicitation label="Tambahkan ilustrasi atau aksen dekoratif ala kafe/jendela" query="Tambahkan elemen dekoratif ringan di CSS atau HTML agar nuansa hangat seperti gambar referensi makin terasa tanpa mengganggu konten."/>
-  <Elicitation label="Ganti font jadi Google Font yang mirip tulisan tangan santai" query="Tambahkan Google Fonts di index.html dan style.css yang cocok untuk tema santai dan hangat seperti gambar referensi."/>
-</ElicitationsGroup>
