@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nashri Adzka — A Anomali</title>
+  <title>Nashri Adzka — An Anomali</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -15,7 +15,7 @@
         <div class="avatar-fallback">NSI</div>
       </div>
       <div class="header-info">
-        <span class="badge">A Anomali</span>
+        <span class="badge">An Anomali</span>
         <h1>Nashri Adzka Fathillah</h1>
         <p class="subtitle">Night Owl (22.00 – 03.00 WIB)</p>
         <div class="social-links">
@@ -28,7 +28,7 @@
 
     <!-- Navigasi 4 Tab -->
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="info utama" role="tab">01. Info Utama</button>
+      <button class="tab-btn active" data-tab="info-utama" role="tab">01. Info Utama</button>
       <button class="tab-btn" data-tab="kepribadian" role="tab">02. Kepribadian</button>
       <button class="tab-btn" data-tab="perhatian" role="tab">03. Perhatian</button>
       <button class="tab-btn" data-tab="tambahan" role="tab">04. Info Tambahan</button>
@@ -38,7 +38,7 @@
     <main class="tab-content-container">
       
       <!-- TAB 1: Main Info -->
-      <section id="Main Info" class="tab-panel active">
+      <section id="info-utama" class="tab-panel active">
         <h2>Profil Inti</h2>
         <div class="info-grid">
           <div class="card">
@@ -47,7 +47,7 @@
           </div>
           <div class="card">
             <span class="label">Headline</span>
-            <p class="value">A Anomali</p>
+            <p class="value">An Anomali</p>
           </div>
           <div class="card">
             <span class="label">Area</span>
@@ -60,12 +60,12 @@
         </div>
         <div class="card full-card">
           <span class="label">Media Sosial</span>
-          <p class="value"> Instagram (<strong>@Nashriadzka</strong>) and GitHub (<strong>@NSI130</strong>). unavailable TikTok.</p>
+          <p class="value">Instagram (<strong>@Nashriadzka</strong>) and GitHub (<strong>@NSI130</strong>). No TikTok.</p>
         </div>
       </section>
 
       <!-- TAB 2: Characteristic -->
-      <section id="Characteristics" class="tab-panel">
+      <section id="kepribadian" class="tab-panel">
         <h2>Characteristics</h2>
         <div class="info-grid">
           <div class="card">
@@ -85,13 +85,13 @@
           </div>
           <div class="card">
             <span class="label">Nilai & Prinsip Hidup</span>
-            <p class="value"><strong>integritas</strong> mungkin terus belajar untuk <strong>memaafkan</strong>.</p>
+            <p class="value"><strong>Integritas</strong>, mungkin terus belajar untuk <strong>memaafkan</strong>.</p>
           </div>
         </div>
       </section>
 
       <!-- TAB 3: My Preferences -->
-      <section id="My Preferences" class="tab-panel">
+      <section id="perhatian" class="tab-panel">
         <h2>My Preferences</h2>
         <div class="info-grid">
           <div class="card">
@@ -130,7 +130,7 @@
       </section>
 
       <!-- TAB 4: Additional Information -->
-      <section id="Additional" class="tab-panel">
+      <section id="tambahan" class="tab-panel">
         <h2>Additional Information</h2>
         <div class="info-grid">
           <div class="card">
@@ -174,12 +174,15 @@
     tabButtons.forEach(button => {
       button.addEventListener('click', () => {
         const target = button.getAttribute('data-tab');
+        const targetPanel = document.getElementById(target);
+
+        if (!targetPanel) return;
 
         tabButtons.forEach(btn => btn.classList.remove('active'));
         tabPanels.forEach(panel => panel.classList.remove('active'));
 
         button.classList.add('active');
-        document.getElementById(target).classList.add('active');
+        targetPanel.classList.add('active');
       });
     });
   </script>
