@@ -10,36 +10,79 @@
   <div class="wrapper">
     <!-- Profile Header -->
     <header class="profile-header">
-      <div class="avatar-box">
-        <img src="img/Nashri_Profile.jpg" alt="Nashri Adzka Profile" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <div class="avatar-fallback">NSI</div>
-      </div>
-      <div class="header-info">
-        <span class="badge">An Anomaly</span>
-        <h1>Nashri Adzka Fathillah</h1>
-        <p class="subtitle">Owl (22:00 – 03:00 WIB / UTC+7)</p>
-        <div class="social-links">
-          <a href="https://instagram.com/Nashriadzka" target="_blank" rel="noopener noreferrer">IG: @Nashriadzka</a>
-          <a href="https://github.com/NSI130" target="_blank" rel="noopener noreferrer">GitHub: @NSI130</a>
-          <span class="no-tiktok">No TikTok</span>
+      <div class="header-main">
+        <div class="avatar-box">
+          <img
+            src="img/Nashri_Profile.jpg"
+            alt="Nashri Adzka Profile"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="avatar-fallback">NSI</div>
+        </div>
+
+        <div class="header-info">
+          <span class="badge">An Anomaly</span>
+          <h1>Nashri Adzka Fathillah</h1>
+          <p class="subtitle">Owl (22:00 – 03:00 WIB / UTC+7)</p>
+          <div class="social-links">
+            <a href="https://instagram.com/Nashriadzka" target="_blank" rel="noopener noreferrer">IG: @Nashriadzka</a>
+            <a href="https://github.com/NSI130" target="_blank" rel="noopener noreferrer">GitHub: @NSI130</a>
+            <span class="no-tiktok">No TikTok</span>
+          </div>
         </div>
       </div>
+
+      <!-- Compact Single-Track Music Bar -->
+      <div class="music-bar" aria-label="Favorite track player">
+        <button id="play-btn" class="play-btn" type="button" aria-label="Play track" title="Play">
+          <svg id="play-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v14l11-7-11-7z" />
+          </svg>
+          <svg id="pause-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" hidden>
+            <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+          </svg>
+        </button>
+
+        <div class="track-meta">
+          <span id="track-title" class="track-title">Ceritaku-Ceritamu</span>
+          <span class="track-sep">·</span>
+          <span id="track-artist" class="track-artist">Nadhif Basalamah</span>
+        </div>
+
+        <div class="progress-wrap">
+          <span id="current-time" class="time-label">0:00</span>
+          <input
+            type="range"
+            id="progress-bar"
+            value="0"
+            min="0"
+            max="100"
+            step="0.1"
+            aria-label="Track progress"
+          />
+          <span id="duration" class="time-label">0:00</span>
+        </div>
+
+        <audio id="audio-player" preload="metadata"></audio>
+      </div>
+      <p id="audio-error" class="audio-error" hidden>
+        File audio belum ditemukan. Cek path <code>src</code> di <code>script.js</code>.
+      </p>
     </header>
 
     <!-- 5-Tab Navigation -->
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="Main-Info" role="tab">01. Main Info</button>
-      <button class="tab-btn" data-tab="characteristics" role="tab">02. Characteristics</button>
-      <button class="tab-btn" data-tab="preferences" role="tab">03. Preferences</button>
-      <button class="tab-btn" data-tab="additional-info" role="tab">04. Additional Info</button>
-      <button class="tab-btn" data-tab="projects" role="tab">05. Projects</button>
+      <button class="tab-btn active" data-tab="main-info" role="tab" aria-selected="true">01. Main Info</button>
+      <button class="tab-btn" data-tab="characteristics" role="tab" aria-selected="false">02. Characteristics</button>
+      <button class="tab-btn" data-tab="preferences" role="tab" aria-selected="false">03. Preferences</button>
+      <button class="tab-btn" data-tab="additional-info" role="tab" aria-selected="false">04. Additional Info</button>
+      <button class="tab-btn" data-tab="projects" role="tab" aria-selected="false">05. Projects</button>
     </nav>
 
     <!-- Tab Content -->
     <main class="tab-content-container">
-      
       <!-- TAB 1: Main Info -->
-      <section id="Main-Info" class="tab-panel active">
+      <section id="main-info" class="tab-panel active">
         <h2>Core Profile</h2>
         <div class="info-grid">
           <div class="card">
@@ -55,14 +98,14 @@
             <p class="value">Student</p>
           </div>
         </div>
-      <div class="card">
-            <span class="label">Social Media</span>
-            <ul class="clean-list">
-              <li>Instagram: <strong>@Nashriadzka</strong></li>
-              <li>GitHub: <strong>@NSI130</strong></li>
-              <li>No TikTok</li>
-            </ul>
-          </div>
+        <div class="card full-card">
+          <span class="label">Social Media</span>
+          <ul class="clean-list">
+            <li>Instagram: <strong>@Nashriadzka</strong></li>
+            <li>GitHub: <strong>@NSI130</strong></li>
+            <li>No TikTok</li>
+          </ul>
+        </div>
       </section>
 
       <!-- TAB 2: Characteristics -->
@@ -170,7 +213,7 @@
         </blockquote>
       </section>
 
-      <!-- TAB 5: Project -->
+      <!-- TAB 5: Projects -->
       <section id="projects" class="tab-panel">
         <h2>Project</h2>
         <div class="info-grid">
@@ -188,11 +231,16 @@
           </div>
           <div class="card">
             <span class="label">Project Files</span>
-            <p class="value"><a href="https://drive.google.com/drive/folders/1gYFuxGvc7Gfd0sj0FRrtIMRayVAJzjEm?usp=sharing" target="_blank" rel="noopener noreferrer">Open Google Drive Folder</a></p>
+            <p class="value">
+              <a
+                href="https://drive.google.com/drive/folders/1gYFuxGvc7Gfd0sj0FRrtIMRayVAJzjEm?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Open Google Drive Folder</a>
+            </p>
           </div>
         </div>
       </section>
-
     </main>
 
     <footer>
@@ -200,25 +248,6 @@
     </footer>
   </div>
 
-  <!-- 5-Tab Switching -->
-  <script>
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-
-    tabButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        const target = button.getAttribute('data-tab');
-        const targetPanel = document.getElementById(target);
-
-        if (!targetPanel) return;
-
-        tabButtons.forEach(btn => btn.classList.remove('active'));
-        tabPanels.forEach(panel => panel.classList.remove('active'));
-
-        button.classList.add('active');
-        targetPanel.classList.add('active');
-      });
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>

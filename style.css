@@ -27,6 +27,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 ::selection {
   background: var(--accent-soft);
   color: var(--accent-dark);
@@ -35,7 +39,6 @@
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-main);
-  /* Subtle technical blueprint dot pattern */
   background-image: radial-gradient(var(--border) 1px, transparent 1px);
   background-size: 20px 20px;
   color: var(--text-primary);
@@ -52,14 +55,20 @@ body {
 /* ================= PROFILE HEADER ================= */
 .profile-header {
   display: flex;
-  align-items: center;
-  gap: 1.6rem;
+  flex-direction: column;
+  gap: 1.15rem;
   background: var(--bg-card);
   border: 2px solid var(--border-dark);
   border-radius: 22px;
-  padding: 1.85rem;
+  padding: 1.65rem 1.85rem 1.25rem;
   margin-bottom: 1.35rem;
   box-shadow: 0 6px 0 var(--border-dark);
+}
+
+.header-main {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
 }
 
 .avatar-box {
@@ -200,6 +209,134 @@ body {
   border-style: dashed;
 }
 
+/* ================= COMPACT MUSIC BAR ================= */
+.music-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg-main);
+  border: 1.5px solid var(--border-dark);
+  border-radius: 14px;
+  padding: 0.45rem 0.85rem 0.45rem 0.5rem;
+  box-shadow: 0 2px 0 var(--border-dark);
+}
+
+.play-btn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-dark);
+  background: var(--accent);
+  color: #fffdf9;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--accent-dark);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.play-btn:hover {
+  transform: translateY(-1px);
+}
+
+.play-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.track-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 0.82rem;
+}
+
+.track-title {
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-sep {
+  color: var(--border-dark);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.track-artist {
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progress-wrap {
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.time-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  min-width: 2.3rem;
+  text-align: center;
+}
+
+#progress-bar {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--progress, 0%),
+    var(--border) var(--progress, 0%)
+  );
+  cursor: pointer;
+  outline: none;
+}
+
+#progress-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--accent-dark);
+  transition: transform 0.12s ease;
+}
+
+#progress-bar::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+#progress-bar::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--accent-dark);
+  transition: transform 0.12s ease;
+}
+
+.audio-error {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-dark);
+  margin-top: -0.6rem;
+}
+
 /* ================= 5-TAB NAVIGATION ================= */
 .tabs {
   display: grid;
@@ -247,7 +384,9 @@ body {
 
 .tab-btn:focus-visible,
 .social-links a:focus-visible,
-.value a:focus-visible {
+.value a:focus-visible,
+.play-btn:focus-visible,
+#progress-bar:focus-visible {
   outline: 2.5px solid var(--sky);
   outline-offset: 2px;
 }
@@ -350,7 +489,6 @@ body {
   font-weight: 800;
 }
 
-/* External Links Inside Cards (e.g., Google Drive Folder) */
 .value a {
   display: inline-flex;
   align-items: center;
@@ -450,7 +588,6 @@ footer {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* Make the 5th tab span full width so there is no awkward gap */
   .tab-btn:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
@@ -462,13 +599,32 @@ footer {
   }
 
   .profile-header {
+    padding: 1.5rem 1.25rem 1.15rem;
+  }
+
+  .header-main {
     flex-direction: column;
     text-align: center;
-    padding: 1.5rem 1.25rem;
+    gap: 1rem;
   }
 
   .social-links {
     justify-content: center;
+  }
+
+  .music-bar {
+    flex-wrap: wrap;
+    padding: 0.55rem 0.7rem;
+    gap: 0.5rem 0.65rem;
+  }
+
+  .track-meta {
+    flex: 1;
+  }
+
+  .progress-wrap {
+    flex: 1 0 100%;
+    min-width: 0;
   }
 }
 
